@@ -5121,6 +5121,8 @@ span.shippingMethod-description-span div.alert {
 @media (min-width: 64em) {
   .content__wrapper {
     padding-inline: 1.25rem;
+    max-inline-size: 89.375rem;
+    margin-inline: auto;
   }
 }
 .gallery {
@@ -5177,7 +5179,7 @@ span.shippingMethod-description-span div.alert {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1.25rem;
-  margin-block: 1.25rem;
+  margin-block: 1.875rem;
   padding-block: 0.625rem 0;
   overflow-x: scroll;
   scroll-snap-type: inline mandatory;
@@ -5207,6 +5209,7 @@ span.shippingMethod-description-span div.alert {
     justify-content: center;
     gap: 0.625rem;
     padding-inline: 1.25rem;
+    margin-block: 4.375rem;
   }
 }
 @media (min-width: 85.375em) {
@@ -6016,6 +6019,20 @@ span.shippingMethod-description-span div.alert {
   .cta-btn-lg {
     width: 100%;
   }
+}
+
+.hero {
+  max-inline-size: 89.375rem;
+  margin-inline: auto;
+  margin-block-start: -1.875rem;
+  margin-block-end: 1.875rem;
+}
+.hero picture {
+  display: block;
+}
+.hero img {
+  display: block;
+  margin-inline: auto;
 }
 
 .ikea__grid-item:nth-child(1), .ikea__grid-item:nth-child(3) {

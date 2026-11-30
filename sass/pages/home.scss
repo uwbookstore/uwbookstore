@@ -2,7 +2,7 @@
 
 @include breakpoint(medium) {
   .content__wrapper {
-    // padding-inline: rem(20);
+    padding-inline: rem(20);
     max-inline-size: rem(1430);
     margin-inline: auto;
   }
@@ -100,15 +100,15 @@
     margin-block: rem(70);
   }
 
-  // @include breakpoint(large) {
-  //   gap: rem(20);
-  //   padding-inline: rem(30);
-  // }
+  @include breakpoint(large) {
+    gap: rem(20);
+    padding-inline: rem(30);
+  }
 
-  // @include breakpoint(xlarge) {
-  //   justify-content: space-between;
-  //   padding-inline: rem(30);
-  // }
+  @include breakpoint(xlarge) {
+    justify-content: space-between;
+    padding-inline: rem(30);
+  }
 }
 
 .featured-item /* .carousel-item */ {

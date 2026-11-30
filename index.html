@@ -1310,7 +1310,7 @@
 </div> -->
 
     <section class="container-full">
-      <div class="hero">
+      <!-- <div class="hero">
         <a href="https://www.uwbookstore.com/Wisconsin-Badgers/gift-items/Black-Friday-2026">
           <picture>
             <source media="(min-width: 48em)" width="1430" height="450"
@@ -1322,7 +1322,7 @@
         <div class="sr-only">
           Black Friday! Select items 25%-50% Off!
         </div>
-      </div>
+      </div> -->
 
       <!-- <div class="hero">
         <a href="https://www.uwbookstore.com/Best-Sellers">
@@ -1340,9 +1340,9 @@
         </div>
       </div> -->
 
-      <!-- <div class="gallery js-flickity" id="ubs-gallery">
+      <div class="gallery js-flickity" id="ubs-gallery">
 
-      </div> -->
+      </div>
 
       <div class="featured__container">
         <div class="featured-item">
@@ -1908,6 +1908,8 @@
         aria-label="read about our partnership with UW-Madison">here</a>.
     </div>
   </footer>
+  <script src="https://i.univbkstr.com/v4/js/home-carousel.js"></script>
+  <script src="https://i.univbkstr.com/v4/js/carousel.min.js"></script>
 
   <script>
     // const merchandiseSku = document.querySelector('.merchSKU');
@@ -1917,6 +1919,9 @@
     //   } else {
     //     console.log('boo')
     //   }
+    let ubsGallery = new Flickity("#ubs-gallery", {
+      "wrapAround": true, "autoPlay": 5000
+    });
 
     const techAccordion = document.querySelector('.tech__accordion');
 

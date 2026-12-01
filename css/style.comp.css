@@ -5121,8 +5121,6 @@ span.shippingMethod-description-span div.alert {
 @media (min-width: 64em) {
   .content__wrapper {
     padding-inline: 1.25rem;
-    max-inline-size: 89.375rem;
-    margin-inline: auto;
   }
 }
 .gallery {

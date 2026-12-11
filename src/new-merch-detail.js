@@ -445,13 +445,13 @@ if (merchDisclaimerFormCheck) {
   } // KYLE CAVAN DISCLAIMER
   else if (document.getElementById('kyleCavan')) {
     disclaimerText.innerHTML = `
-      <strong>PLEASE READ BEFORE PURCHASE! - DEADLINE FOR HOLIDAY SHIPPING IS DEC. 12.</strong> Shipping time takes 10-15 business days (M-F). This item ships directly from the manufacturer and is <strong>NOT ELIGIBLE</strong> for returns or exchanges and does not qualify for store pick-up, promotional discounts, expedited or free shipping. <strong>By clicking this box, you are agreeing to these terms.</strong>
+      <strong>PLEASE READ BEFORE PURCHASE! - DEADLINE FOR HOLIDAY SHIPPING IS DEC. 11 @ NOON.</strong> Shipping time takes 10-15 business days (M-F). This item ships directly from the manufacturer and is <strong>NOT ELIGIBLE</strong> for returns or exchanges and does not qualify for store pick-up, promotional discounts, expedited or free shipping. <strong>By clicking this box, you are agreeing to these terms.</strong>
     `;
   }
   // CDI DROPSHIP DISCLAIMER
   else if (document.getElementById('cdiDrop')) {
     disclaimerText.innerHTML = `
-      <strong>PLEASE READ BEFORE PURCHASE! - DEADLINE FOR HOLIDAY SHIPPING IS DEC. 12. Custom orders will incur a $10 handling fee due to it being drop shipped from the manufacturer.</strong> This custom item is <strong>NOT ELIGIBLE</strong> for <strong>returns or exchanges</strong> and does not qualify for <strong>expedited or free shipping. By clicking this box, you are agreeing to these terms.</strong>
+      <strong>PLEASE READ BEFORE PURCHASE! - DEADLINE FOR HOLIDAY SHIPPING IS DEC. 11 @ NOON. Custom orders will incur a $10 handling fee due to it being drop shipped from the manufacturer.</strong> This custom item is <strong>NOT ELIGIBLE</strong> for <strong>returns or exchanges</strong> and does not qualify for <strong>expedited or free shipping. By clicking this box, you are agreeing to these terms.</strong>
     `;
   }
   // SMPH LANDS' END DISCLAIMER

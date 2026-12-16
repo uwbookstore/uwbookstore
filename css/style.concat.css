@@ -443,6 +443,9 @@ a:has(p.dynamicLink):hover, a:has(p.dynamicLink):focus-visible {
 a:hover, a:focus-visible {
   color: hsl(from var(--bs-primary) h s 35%);
 }
+a:not(.btn):has(em.fa.fa-external-link) em {
+  margin-inline-start: 0.5rem;
+}
 
 ol {
   padding-inline-start: 1.875rem;
@@ -1029,22 +1032,12 @@ ol.alpha {
   border-left: 0.0625rem solid var(--bs-gray-400);
 }
 
-.external {
-  position: relative;
-}
-.external em {
-  display: inline-block;
-  position: absolute;
-  top: 1rem;
-  right: 0.9375rem;
-  font-size: 1.125rem;
-}
-@media (min-width: 64em) {
-  .external em {
-    top: 0.3125rem;
-    right: 1.5625rem;
-    font-size: 0.875rem;
-  }
+.external > a::after {
+  content: "\f08e";
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  margin-inline-start: 40px;
+  color: var(--bs-black);
 }
 
 .no-border {
@@ -1534,6 +1527,7 @@ p.merch-gm.bold.red {
 .btn {
   cursor: pointer;
   display: inline-flex;
+  gap: 0.5rem;
   align-items: center;
   justify-content: center;
   border: 0.125rem solid transparent;
@@ -5110,12 +5104,45 @@ span.shippingMethod-description-span div.alert {
   padding: 0.1875rem;
 }
 @media (min-width: 64em) {
-  .customer__sizes table {
-    width: 70%;
-  }
   .customer__sizes table.table > tbody > tr > td {
     padding: 0.625rem;
   }
+}
+
+.content-grid {
+  --padding-inline: 1rem;
+  --content-max-width: 70ch;
+  --breakout-max-width: 85ch;
+  --breakout-size: calc(
+    (var(--breakout-max-width) - var(--content-max-width)) / 2
+  );
+  display: grid;
+  grid-template-columns: [full-width-start] minmax(var(--padding-inline), 1fr) [breakout-start] minmax(0, var(--breakout-size)) [content-start] min(100% - var(--padding-inline) * 2, var(--content-max-width)) [content-end] minmax(0, var(--breakout-size)) [breakout-end] minmax(var(--padding-inline), 1fr) [full-width-end];
+}
+
+.content-grid > :not(.breakout, .full-width),
+.full-width > :not(.breakout, .full-width) {
+  grid-column: content;
+}
+
+.content-grid > .breakout {
+  grid-column: breakout;
+}
+
+.content-grid > .full-width {
+  grid-column: full-width;
+  display: grid;
+  grid-template-columns: inherit;
+}
+
+.full-width > .page-nav {
+  grid-column: full-width;
+}
+
+img.full-width {
+  inline-size: 100%;
+  max-block-size: 45vh;
+  object-fit: cover;
 }
 
 @media (min-width: 64em) {
@@ -6087,6 +6114,9 @@ span.shippingMethod-description-span div.alert {
     margin-block-start: 1.25rem;
     padding-inline: 0.3125rem;
   }
+}
+.ikea__header {
+  margin-block-end: 1rem;
 }
 
 .clearance {
@@ -7564,7 +7594,7 @@ div.subHeader:first-child {
   overflow: hidden;
   position: relative;
   background-color: lightgray;
-  background-image: url("https://i.univbkstr.com/v4/css/img/no-video-bg.jpg");
+  background-image: url("https://i.univbkstr.com/img/css/no-video-bg.jpg");
   background-position: top center;
   background-size: cover;
   background-repeat: no-repeat;

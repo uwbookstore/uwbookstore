@@ -102,6 +102,10 @@ a {
   &:focus-visible {
     color: hsl(from var(--bs-primary) h s 35%);
   }
+
+  &:not(.btn):has(em.fa.fa-external-link) em {
+    margin-inline-start: rem(8);
+  }
 }
 
 ol {

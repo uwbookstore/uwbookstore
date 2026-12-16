@@ -3,6 +3,7 @@
 .btn {
   cursor: pointer;
   display: inline-flex;
+  gap: rem(8);
   align-items: center;
   justify-content: center;
   border: rem(2) solid transparent;

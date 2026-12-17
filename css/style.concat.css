@@ -7027,6 +7027,7 @@ ul.store-phone li {
   font-style: italic;
   font-size: 1.5rem;
   line-height: 2.5rem;
+  text-wrap: balance;
 }
 .heading__subtitle {
   margin-block-end: 1.25rem;
@@ -7539,8 +7540,8 @@ div.subHeader:first-child {
 #page-nav,
 .page-nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.9375rem;
+  flex-wrap: balance;
+  gap: 1.875rem;
   background: var(--bs-white);
   list-style: none;
   justify-content: center;
@@ -7566,6 +7567,12 @@ div.subHeader:first-child {
   #page-nav li a,
   .page-nav li a {
     width: auto;
+  }
+}
+@media (min-width: 64em) {
+  #page-nav,
+  .page-nav {
+    gap: 0.9375rem;
   }
 }
 

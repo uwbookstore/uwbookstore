@@ -3,8 +3,8 @@
 #page-nav,
 .page-nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: rem(15);
+  flex-wrap: balance;
+  gap: rem(30);
   background: var(--bs-white);
   list-style: none;
   justify-content: center;
@@ -30,6 +30,10 @@
         width: auto;
       }
     }
+  }
+
+  @include breakpoint(medium) {
+    gap: rem(15);
   }
 }
 

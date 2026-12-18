@@ -218,3 +218,108 @@ span.shippingMethod-description-span {
   line-height: 1.45;
   margin-block-start: rem(15);
 }
+
+// Customizable Select Listbox
+@supports (appearance: base-select) {
+  .row.bottom10:has(#shippingMethod-select) {
+    margin-block-start: rem(30);
+
+    .col-md-6.col-12 {
+      inline-size: 100%;
+      padding: 0;
+    }
+
+    .form-floating label {
+      all: revert;
+      position: absolute;
+      top: -20px;
+    }
+  }
+
+  select#shippingMethod-select {
+    all: revert;
+
+    appearance: base-select;
+    display: grid;
+    inline-size: 100%;
+    block-size: auto;
+    // max-block-size: rem(350);
+    overflow-y: auto;
+    gap: rem(20);
+    padding: 0.65rem 0;
+    padding-block-end: 0;
+    scroll-padding-block: 0.65rem;
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+
+    option {
+      all: revert;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 4px;
+      background: hsl(from var(--bs-gray-400) h s l / 0.4);
+      cursor: pointer;
+      width: auto;
+      flex: 0 0 auto;
+      border: 2px solid transparent;
+
+      &::checkmark {
+        order: 1;
+        inline-size: 1.45rem;
+        margin-inline-start: auto;
+        block-size: 1.45rem;
+        border-radius: 100vw;
+        display: grid;
+        place-items: center;
+        background: hsl(from var(--bs-success) h s 35%);
+        color: #fff;
+        font-weight: 900;
+        flex-shrink: 0;
+        content: '✓';
+      }
+
+      &:checked {
+        border-color: hsl(from var(--bs-success) h s 75%);
+        background: hsl(from var(--bs-success) h s 88%);
+        color: hsl(from var(--bs-success) h s 20%);
+      }
+
+      &[disabled]:checked {
+        border-color: hsl(from var(--bs-warning) h s 75%);
+        background: hsl(from var(--bs-warning) h s 88%);
+        color: hsl(from var(--bs-warning) h s 20%);
+
+        &::checkmark {
+          content: '\2193';
+          background: hsl(from var(--bs-warning) h s 35%);
+        }
+      }
+    }
+
+    @include breakpoint(medium) {
+      gap: rem(10);
+      grid-template-columns: repeat(2, 1fr);
+
+      option {
+        border-width: 1px;
+        padding: 5px 8px;
+        font-size: rem(14);
+        font-weight: 500;
+
+        &::checkmark {
+          block-size: rem(20);
+          inline-size: rem(20);
+          font-size: rem(12);
+        }
+
+        &[disabled] {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+  }
+}

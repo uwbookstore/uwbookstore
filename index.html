@@ -1309,40 +1309,60 @@
   </div>
 </div> -->
 
-    <div class="row bottom10">
-      <div class="col-md-6 col-12">
-        <div class="form-floating bottom10">
-          <select id="shippingMethod-select" class="form-control form-select" aria-label="Shipping Method">
-            <option value="-9" selected="" disabled="" class="subject-option">Selection Required</option>
-            <option value="1337" class="subject-option">Ground est. $7.50</option>
-            <option value="1764" class="subject-option">2nd Day Air est. $22.00</option>
-            <option value="1765" class="subject-option">Next Day Air est. $47.00</option>
-            <option value="2182" class="subject-option">Pick up at Campus Store est. $0.00</option>
-            <option value="1767" class="subject-option">Ship to Hilldale Mall est. $0.00</option>
-            <option value="1981" class="subject-option">Ship to Distribution Center est. $0.00</option>
-          </select>
-          <label for="shippingMethod-select" class="normal form-control-label">Shipping Method</label>
+    <div class="card-body coSelectShippingMethodBody">
+      <div class="row bottom10">
+        <div class="col-12">
+          <p class="ltGrey">
+            <!--There may be some differences in available payment options based on the selection for how to receive your order.-->
+          </p>
+          <a id="shippingPolicy" class="blue-nonlink hover_pointer top5" tabindex="0" role="button">View Shipping
+            Policy</a>
+          <p class="bold red mb-0">International Shipping unavailable at this time.</p>
         </div>
-        <input type="hidden" class="shippingMethod-description"
-          value="&lt;div id=&quot;shipDisclaimer&quot; class=&quot;alert alert-info&quot;&gt;The carrier will be either UPS or USPS. The carrier is chosen based on the best service for the destination.&lt;/div&gt;"
-          data-id="1337">
-        <input type="hidden" class="shippingMethod-description" value="" data-id="1764">
-        <input type="hidden" class="shippingMethod-description" value="" data-id="1765">
-        <input type="hidden" class="shippingMethod-description"
-          value="&lt;p class=&quot;mb-1 pt-1&quot;&gt;We can ship your order to our Campus store, free of charge!&lt;/p&gt;
-&lt;div id=&quot;shipDisclaimer&quot; class=&quot;alert alert-danger&quot;&gt;Please note: All pick-up at store orders placed after 12/22 will not be ready to be picked up until 12/26 at the earliest.  You will be notified when the order is ready.&lt;/div&gt;"
-          data-id="2182">
-        <input type="hidden" class="shippingMethod-description"
-          value="&lt;p class=&quot;mb-1 pt-1&quot;&gt;We can ship your order to our Hilldale store, free of charge!&lt;/p&gt;
-&lt;div id=&quot;shipDisclaimer&quot; class=&quot;alert alert-danger&quot;&gt;Please note: All pick-up at store orders placed after 12/22 will not be ready to be picked up until 12/26 at the earliest.  You will be notified when the order is ready.&lt;/div&gt;"
-          data-id="1767">
-        <input type="hidden" class="shippingMethod-description"
-          value="&lt;div id=&quot;shipDisclaimer&quot; class=&quot;alert alert-info mt-3&quot;&gt;Distribution Center is located at 4509 W. Beltline Hwy.&lt;/div&gt;"
-          data-id="1981">
-        <input type="hidden" id="shippingMethod-dropdown-present" value="true">
-
       </div>
-    </div> <!-- <div style="display: flex; gap: 10px; justify-content: center; align-items: center;">
+      <div class="row bottom10">
+        <div class="col-md-6 col-12" style="
+    inline-size: 100%;
+">
+          <fieldset class="fieldset top5" style="
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, 1fr);
+">
+            <legend class="legend hidden_label">Choose Shipping Method</legend>
+
+
+
+            <label class="coSelectShippingMethodBody displayb">
+              <input type="radio" name="coSelectShipping" value="53" class="newRadio">
+              <span class="left5 right5 newRadioText">Ground est. $7.50</span>
+            </label> <input type="hidden" class="shippingMethod-description" value="" data-id="53">
+
+
+
+            <label class="coSelectShippingMethodBody displayb">
+              <input type="radio" name="coSelectShipping" value="54" class="newRadio"
+                data-gtm-form-interact-field-id="0">
+              <span class="left5 right5 newRadioText">2nd Day est. $22.00</span>
+            </label> <input type="hidden" class="shippingMethod-description" value="" data-id="54">
+
+
+
+            <label class="coSelectShippingMethodBody displayb">
+              <input type="radio" name="coSelectShipping" value="2181" class="newRadio">
+              <span class="left5 right5 newRadioText">Pick up at Campus Store est. $0.00</span>
+            </label> <input type="hidden" class="shippingMethod-description" value="" data-id="2181">
+          </fieldset>
+          <input type="hidden" id="shippingMethod-radio-present" value="true">
+
+        </div>
+      </div>
+      <div class="card-error displayn"></div>
+      <button id="shippingMethod-save" class="coShipMethodSave btn btn-primary rem1_2 width100p" tabindex="0">Save &amp;
+        Continue</button>
+    </div>
+
+    <!-- <div style="display: flex; gap: 10px; justify-content: center; align-items: center;">
       <button class="btn">Click Me</button>
       <button class="btn btn-primary">Click Me</button>
       <button class="btn btn-outline-primary">Click Me</button>

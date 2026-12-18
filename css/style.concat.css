@@ -335,7 +335,7 @@ p:empty {
 }
 
 .pageHelp {
-  display: none;
+  display: none !important;
 }
 
 div.logoutLink {
@@ -4516,6 +4516,98 @@ span.shippingMethod-description-span div.alert {
   margin-block-start: 0.9375rem;
 }
 
+@supports (appearance: base-select) {
+  .row.bottom10:has(#shippingMethod-select) {
+    margin-block-start: 1.875rem;
+  }
+  .row.bottom10:has(#shippingMethod-select) .col-md-6.col-12 {
+    inline-size: 100%;
+    padding: 0;
+  }
+  .row.bottom10:has(#shippingMethod-select) .form-floating label {
+    all: revert;
+    position: absolute;
+    top: -20px;
+  }
+  select#shippingMethod-select {
+    all: revert;
+    appearance: base-select;
+    display: grid;
+    inline-size: 100%;
+    block-size: auto;
+    overflow-y: auto;
+    gap: 1.25rem;
+    padding: 0.65rem 0;
+    padding-block-end: 0;
+    scroll-padding-block: 0.65rem;
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+  }
+  select#shippingMethod-select option {
+    all: revert;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 4px;
+    background: hsl(from var(--bs-gray-400) h s l/0.4);
+    cursor: pointer;
+    width: auto;
+    flex: 0 0 auto;
+    border: 2px solid transparent;
+  }
+  select#shippingMethod-select option::checkmark {
+    order: 1;
+    inline-size: 1.45rem;
+    margin-inline-start: auto;
+    block-size: 1.45rem;
+    border-radius: 100vw;
+    display: grid;
+    place-items: center;
+    background: hsl(from var(--bs-success) h s 35%);
+    color: #fff;
+    font-weight: 900;
+    flex-shrink: 0;
+    content: "✓";
+  }
+  select#shippingMethod-select option:checked {
+    border-color: hsl(from var(--bs-success) h s 75%);
+    background: hsl(from var(--bs-success) h s 88%);
+    color: hsl(from var(--bs-success) h s 20%);
+  }
+  select#shippingMethod-select option[disabled]:checked {
+    border-color: hsl(from var(--bs-warning) h s 75%);
+    background: hsl(from var(--bs-warning) h s 88%);
+    color: hsl(from var(--bs-warning) h s 20%);
+  }
+  select#shippingMethod-select option[disabled]:checked::checkmark {
+    content: "↓";
+    background: hsl(from var(--bs-warning) h s 35%);
+  }
+  @media (min-width: 64em) {
+    select#shippingMethod-select {
+      gap: 0.625rem;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    select#shippingMethod-select option {
+      border-width: 1px;
+      padding: 5px 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      flex: 0 1 47%;
+    }
+    select#shippingMethod-select option::checkmark {
+      block-size: 1.25rem;
+      inline-size: 1.25rem;
+      font-size: 0.75rem;
+    }
+    select#shippingMethod-select option[disabled] {
+      grid-column: 1/-1;
+    }
+  }
+}
 .couponbook {
   display: flex;
   justify-content: center;
@@ -8504,14 +8596,16 @@ p.merchPrice.red {
     align-items: flex-end;
   }
 }
-.merch__filter h2 {
+.merch__filter h2,
+.merch__filter nav {
   align-self: flex-start;
   margin-block-end: 0;
   text-align: center;
   font-size: 2rem;
 }
 @media (min-width: 48em) {
-  .merch__filter h2 {
+  .merch__filter h2,
+  .merch__filter nav {
     flex: 1;
     align-self: flex-end;
     text-align: left;
@@ -8630,6 +8724,29 @@ p.merchPrice.red {
   position: relative;
 }
 
+ol.bread-crumb {
+  list-style: none;
+  display: flex;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+}
+
+li.bread-crumb-item:not(.active)::after {
+  content: "/";
+  margin-inline-start: 0.625rem;
+}
+
+.merchDesc {
+  margin: 0;
+  margin-block-end: 0.9375rem;
+  padding: 0.625rem 0 1.25rem;
+  border-top: 0.0625rem solid var(--bs-gray-400);
+  border-bottom: 0.0625rem solid var(--bs-gray-400);
+  position: relative;
+  line-height: 1.6;
+}
+
 /***************************************
  ***************************************
  In the event that everything goes bad
@@ -8687,14 +8804,6 @@ p.merchPrice.red {
   .merchItem.col-xs-12 .merchInfo.col-sm-10.col-xs-12 .merchTitle {
     font-size: 1.25rem;
   }
-}
-.merchItem.col-xs-12 .merchInfo.col-sm-10.col-xs-12 .merchDesc {
-  margin: 0.9375rem auto;
-  padding: 0.625rem 0 1.25rem;
-  border-top: 0.0625rem solid #4d4d4d;
-  border-bottom: 0.0625rem solid #4d4d4d;
-  position: relative;
-  line-height: 1.6;
 }
 .merchItem.col-xs-12 p.merchItem,
 .merchItem.col-xs-12 p.merchPrice {

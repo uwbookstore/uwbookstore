@@ -190,7 +190,13 @@ if (!noListItems) {
   categoryTitle.style.display = 'none';
 
   merchFilterWrap.innerHTML = `
-      <h2 class="heading__list">${categoryTitle.textContent}</h2>
+     <!--  <h2 class="heading__list">${categoryTitle.textContent}</h2> -->
+    <nav aria-label="breadcrumb">
+      <ol class="bread-crumb">
+        <li class="bread-crumb-item"><a href="/home">Home</a></li>
+        <li class="bread-crumb-item active">${categoryTitle.textContent}</li>
+      </ol>
+    </nav>
   `;
 
   const sortBy = document.createElement('div');

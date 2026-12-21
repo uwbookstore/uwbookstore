@@ -221,9 +221,28 @@ span.shippingMethod-description-span {
 
 // Customizable Select Listbox
 .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) {
+  --icon-check-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l5.5 5.5L20 6.5' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
   .col-md-6.col-12 {
     inline-size: 100%;
     padding: 0;
+  }
+
+  fieldset {
+    all: revert;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(10);
+    margin-inline: auto;
+    margin-block: rem(10);
+    border: none;
+    padding: 0;
+
+    legend.hidden_label {
+      all: revert;
+      margin-block-end: rem(8);
+    }
   }
 
   label.displayb {
@@ -276,6 +295,22 @@ span.shippingMethod-description-span {
 
       &::after {
         border-color: oklch(from var(--option-color) 65% calc(c * 0.8) h);
+      }
+    }
+
+    &:has(input:checked) {
+      --option-color: var(--bs-success);
+      border-color: hsl(from var(--option-color) h s 75%);
+      background: hsl(from var(--option-color) h s 88%);
+      color: hsl(from var(--option-color) h s 20%);
+
+      &::after {
+        background-color: var(--option-color);
+        background-image: var(--icon-check-white);
+        background-position: center;
+        background-size: 70%;
+        background-repeat: no-repeat;
+        border-color: var(--option-color);
       }
     }
   }

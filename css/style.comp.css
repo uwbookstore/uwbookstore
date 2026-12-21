@@ -4516,6 +4516,85 @@ span.shippingMethod-description-span div.alert {
   margin-block-start: 0.9375rem;
 }
 
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) {
+  --icon-check-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l5.5 5.5L20 6.5' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) .col-md-6.col-12 {
+  inline-size: 100%;
+  padding: 0;
+}
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) fieldset {
+  all: revert;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.625rem;
+  margin-inline: auto;
+  margin-block: 0.625rem;
+  border: none;
+  padding: 0;
+}
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) fieldset legend.hidden_label {
+  all: revert;
+  margin-block-end: 0.5rem;
+}
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb {
+  all: revert;
+  --option-color: var(--bs-gray-400);
+  position: relative;
+  display: grid;
+  align-content: start;
+  padding: 5px 8px;
+  background: hsl(from var(--option-color) h s l/0.4);
+  border: 2px solid oklch(from var(--option-color) 86% calc(c * 0.35) h);
+  border-radius: 0.25rem;
+}
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb input.newRadio {
+  all: revert;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb span.newRadioText {
+  all: revert;
+  font-weight: 500;
+  font-size: 14px;
+  color: oklch(from var(--option-color) 30% c h);
+}
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0.25rem;
+  inset-inline-end: 0.5rem;
+  display: grid;
+  place-items: center;
+  inline-size: 1rem;
+  aspect-ratio: 1;
+  border: 2px solid oklch(from var(--option-color) 78% calc(c * 0.4) h);
+  border-radius: 50%;
+}
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb:hover {
+  border-color: oklch(from var(--option-color) 65% calc(c * 0.8) h);
+}
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb:hover::after {
+  border-color: oklch(from var(--option-color) 65% calc(c * 0.8) h);
+}
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb:has(input:checked) {
+  --option-color: var(--bs-success);
+  border-color: hsl(from var(--option-color) h s 75%);
+  background: hsl(from var(--option-color) h s 88%);
+  color: hsl(from var(--option-color) h s 20%);
+}
+.coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb:has(input:checked)::after {
+  background-color: var(--option-color);
+  background-image: var(--icon-check-white);
+  background-position: center;
+  background-size: 70%;
+  background-repeat: no-repeat;
+  border-color: var(--option-color);
+}
+
 @supports (appearance: base-select) {
   .row.bottom10:has(#shippingMethod-select) {
     margin-block-start: 1.875rem;
@@ -4596,7 +4675,6 @@ span.shippingMethod-description-span div.alert {
       padding: 5px 8px;
       font-size: 0.875rem;
       font-weight: 500;
-      flex: 0 1 47%;
     }
     select#shippingMethod-select option::checkmark {
       block-size: 1.25rem;

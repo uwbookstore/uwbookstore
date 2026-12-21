@@ -1324,11 +1324,7 @@
         <div class="col-md-6 col-12" style="
     inline-size: 100%;
 ">
-          <fieldset class="fieldset top5" style="
-    display: grid;
-    gap: 10px;
-    grid-template-columns: repeat(2, 1fr);
-">
+          <fieldset class="fieldset top5">
             <legend class="legend hidden_label">Choose Shipping Method</legend>
 
 
@@ -1711,7 +1707,7 @@
 
     const shippingMethodSelect = document.getElementById('shippingMethod-select');
 
-    if (CSS.supports('appearance', 'base-select')) {
+    if (CSS.supports('appearance', 'base-select') && shippingMethodSelect) {
       shippingMethodSelect.setAttribute('size', '2')
     }
   </script>

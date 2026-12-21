@@ -475,18 +475,6 @@
   display: none;
 }
 
-.about-us__img {
-  flex: 0 0 auto;
-}
-
-.about-us__img img {
-  display: block;
-  border-radius: 100%;
-  height: rem(120);
-  width: rem(120);
-  margin: auto;
-}
-
 .about-us__text {
   h2 {
     font-weight: 600;
@@ -516,11 +504,20 @@
   }
 
   .about-us-imgblock {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: grid;
+    align-content: center;
+    grid-template-columns: repeat(3, 1fr);
     gap: rem(20);
     margin-block-end: rem(20);
+  }
+
+  .about-us-imgblock img {
+    display: block;
+    border-radius: 100%;
+    border: 5px solid var(--bs-primary);
+    inline-size: rem(175);
+    aspect-ratio: 1;
+    margin: auto;
   }
 
   .about-us__text {
@@ -565,9 +562,8 @@
     gap: rem(40);
   }
 
-  .about-us__img img {
-    height: rem(220);
-    width: rem(220);
+  .about-us-imgblock img {
+    inline-size: rem(220);
   }
 
   .about-us__text {

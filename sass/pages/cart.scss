@@ -232,7 +232,6 @@ span.shippingMethod-description-span {
     all: revert;
 
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
     gap: rem(10);
     margin-inline: auto;
     margin-block: rem(10);
@@ -242,6 +241,14 @@ span.shippingMethod-description-span {
     legend.hidden_label {
       all: revert;
       margin-block-end: rem(8);
+    }
+
+    @include breakpoint(small) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include breakpoint(xlarge) {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 
@@ -253,11 +260,15 @@ span.shippingMethod-description-span {
     display: grid;
     // gap: rem(10);
     align-content: start;
-    padding: 5px 8px;
+    padding: rem(15);
     background: hsl(from var(--option-color) h s l / 0.4);
     border: 2px solid oklch(from var(--option-color) 86% calc(c * 0.35) h);
     border-radius: rem(4);
     // transition: var(--transition);
+
+    @include breakpoint(medium) {
+      padding: 5px 8px;
+    }
 
     input.newRadio {
       all: revert;
@@ -273,14 +284,18 @@ span.shippingMethod-description-span {
       all: revert;
 
       font-weight: 500;
-      font-size: 14px;
+      font-size: rem(16);
       color: oklch(from var(--option-color) 30% c h);
+
+      @include breakpoint(medium) {
+        font-size: rem(14);
+      }
     }
 
     &::after {
       content: '';
       position: absolute;
-      inset-block-end: rem(4);
+      inset-block-end: rem(13);
       inset-inline-end: rem(8);
       display: grid;
       place-items: center;
@@ -288,6 +303,10 @@ span.shippingMethod-description-span {
       aspect-ratio: 1;
       border: 2px solid oklch(from var(--option-color) 78% calc(c * 0.4) h);
       border-radius: 50%;
+
+      @include breakpoint(medium) {
+        inset-block-end: rem(4);
+      }
     }
 
     &:hover {

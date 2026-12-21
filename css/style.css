@@ -4526,7 +4526,6 @@ span.shippingMethod-description-span div.alert {
 .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) fieldset {
   all: revert;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 0.625rem;
   margin-inline: auto;
   margin-block: 0.625rem;
@@ -4537,16 +4536,31 @@ span.shippingMethod-description-span div.alert {
   all: revert;
   margin-block-end: 0.5rem;
 }
+@media (min-width: 48em) {
+  .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) fieldset {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 96.25em) {
+  .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) fieldset {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb {
   all: revert;
   --option-color: var(--bs-gray-400);
   position: relative;
   display: grid;
   align-content: start;
-  padding: 5px 8px;
+  padding: 0.9375rem;
   background: hsl(from var(--option-color) h s l/0.4);
   border: 2px solid oklch(from var(--option-color) 86% calc(c * 0.35) h);
   border-radius: 0.25rem;
+}
+@media (min-width: 64em) {
+  .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb {
+    padding: 5px 8px;
+  }
 }
 .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb input.newRadio {
   all: revert;
@@ -4559,13 +4573,18 @@ span.shippingMethod-description-span div.alert {
 .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb span.newRadioText {
   all: revert;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 1rem;
   color: oklch(from var(--option-color) 30% c h);
+}
+@media (min-width: 64em) {
+  .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb span.newRadioText {
+    font-size: 0.875rem;
+  }
 }
 .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb::after {
   content: "";
   position: absolute;
-  inset-block-end: 0.25rem;
+  inset-block-end: 0.8125rem;
   inset-inline-end: 0.5rem;
   display: grid;
   place-items: center;
@@ -4573,6 +4592,11 @@ span.shippingMethod-description-span div.alert {
   aspect-ratio: 1;
   border: 2px solid oklch(from var(--option-color) 78% calc(c * 0.4) h);
   border-radius: 50%;
+}
+@media (min-width: 64em) {
+  .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb::after {
+    inset-block-end: 0.25rem;
+  }
 }
 .coSelectShippingMethodBody .row.bottom10:has(fieldset.fieldset) label.displayb:hover {
   border-color: oklch(from var(--option-color) 65% calc(c * 0.8) h);
@@ -5745,18 +5769,6 @@ img.full-width {
   display: none;
 }
 
-.about-us__img {
-  flex: 0 0 auto;
-}
-
-.about-us__img img {
-  display: block;
-  border-radius: 100%;
-  height: 7.5rem;
-  width: 7.5rem;
-  margin: auto;
-}
-
 .about-us__text h2 {
   font-weight: 600;
   font-size: 2.25rem;
@@ -5781,11 +5793,19 @@ img.full-width {
     flex-direction: column;
   }
   .about-us-imgblock {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: grid;
+    align-content: center;
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
     margin-block-end: 1.25rem;
+  }
+  .about-us-imgblock img {
+    display: block;
+    border-radius: 100%;
+    border: 5px solid var(--bs-primary);
+    inline-size: 10.9375rem;
+    aspect-ratio: 1;
+    margin: auto;
   }
   .about-us__text p {
     font-size: 1.25rem;
@@ -5817,9 +5837,8 @@ img.full-width {
   .about-us-imgblock {
     gap: 2.5rem;
   }
-  .about-us__img img {
-    height: 13.75rem;
-    width: 13.75rem;
+  .about-us-imgblock img {
+    inline-size: 13.75rem;
   }
   .about-us__text {
     flex: 0 0 45%;

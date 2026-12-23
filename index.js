@@ -1,35 +1,76 @@
-(() => {
-  const faqCfg = window.FAQ_CONFIG;
+const ebookActivateLink = document.querySelector('.ebookActivateLink');
+const campusEbookLink = document.querySelector('a.campusEbookLink');
+const col12 = ebookActivateLink.parentElement;
 
-  const faqs = faqCfg.faqs;
+const popupInfo = document.createElement('p');
+popupInfo.innerHTML = `Pop-ups need to be enabled for this page. <a href="https://text.uwbookstore.com/SiteText?id=64669">View Instructions</a> for enabling pop-ups.`;
 
-  const faqroot = document.getElementById('techFaqAccordion');
+ebookActivateLink.textContent = `Click here to activate in-store purchase.`;
 
-  faqs.forEach((faq, i) => {
-    const { question, answer } = faq;
-    const faqTrigger = document.createElement('h3');
-    const faqAnswer = document.createElement('div');
+col12.classList.add('content-grid', 'mt-2');
+col12.classList.remove('col-12');
+col12.style.gap = '15px';
 
-    faqTrigger.innerHTML = `
-      <button aria-expanded="false" class="Accordion-trigger" aria-controls="techFaq${i}" id="techFaq${i}id">
-        <span class="Accordion-title">
-          Q: ${question}?
-        </span>
-        <span class="Accordion-icon"></span>
-      </button>
-    `;
+const vitalSourceEx = document.createElement('div');
+vitalSourceEx.innerHTML = `<a href="${ebookActivateLink}">Click here to activate in-store purchase.</a> <span class="example-text">Example: YWNBAUGUX7WNYQW959S(20 Character Code)</span>`;
 
-    faqAnswer.id = `techFaq${i}`;
-    faqAnswer.className = 'Accordion-panel';
-    faqAnswer.role = 'region';
-    faqAnswer.setAttribute('aria-labelledby', `techFaq${i}id`);
-    faqAnswer.hidden = 'hidden';
-    faqAnswer.innerHTML = answer;
+const campusEbookEx = document.createElement('div');
+campusEbookEx.innerHTML = `<a href="${campusEbookLink}">Click here to access any Campus eBookstore purchase.</a> <span class="example-text">Example: Y2D3-D3Y2-Y3D2 (12 Character Code)</span>`;
 
-    faqroot.appendChild(faqTrigger);
-    faqroot.appendChild(faqAnswer);
-  });
-})();
+col12.append(vitalSourceEx);
+ebookActivateLink.style.display = 'none';
+col12.append(campusEbookEx);
+// campusEbookLink.style.display = 'none';
+col12.append(popupInfo);
+
+// const ebookActivateLink = document.querySelector('a.ebookActivateLink'); const
+// campusEbookLink = document.querySelector('a.campusEbookLink'); const
+// vitalSourceEx = document.createElement('span');
+// vitalSourceEx.classList.add('example-text'); vitalSourceEx.innerHTML =
+// `Example: YWNBAUGUX7WNYQW959S9 (20 Character Code)`; const campusEbookEx =
+// document.createElement('span'); campusEbookEx.classList.add('example-text');
+// campusEbookEx.innerHTML = `Example: Y2D3-D3Y2-Y3D2 (12 Character Code)`;
+// ebookActivateLink.after(vitalSourceEx); campusEbookLink.after(campusEbookEx);
+
+// const campusEbookEx = document.createElement('span');
+// campusEbookEx.classList.add('example-text');
+// campusEbookEx.innerHTML = `Example: Y2D3-D3Y2-Y3D2 (12 Character Code)`;
+
+// ebookActivateLink.after(vitalSourceEx);
+// campusEbookLink.after(campusEbookEx);
+
+// (() => {
+//   const faqCfg = window.FAQ_CONFIG;
+
+//   const faqs = faqCfg.faqs;
+
+//   const faqroot = document.getElementById('techFaqAccordion');
+
+//   faqs.forEach((faq, i) => {
+//     const { question, answer } = faq;
+//     const faqTrigger = document.createElement('h3');
+//     const faqAnswer = document.createElement('div');
+
+//     faqTrigger.innerHTML = `
+//       <button aria-expanded="false" class="Accordion-trigger" aria-controls="techFaq${i}" id="techFaq${i}id">
+//         <span class="Accordion-title">
+//           Q: ${question}?
+//         </span>
+//         <span class="Accordion-icon"></span>
+//       </button>
+//     `;
+
+//     faqAnswer.id = `techFaq${i}`;
+//     faqAnswer.className = 'Accordion-panel';
+//     faqAnswer.role = 'region';
+//     faqAnswer.setAttribute('aria-labelledby', `techFaq${i}id`);
+//     faqAnswer.hidden = 'hidden';
+//     faqAnswer.innerHTML = answer;
+
+//     faqroot.appendChild(faqTrigger);
+//     faqroot.appendChild(faqAnswer);
+//   });
+// })();
 
 // const brands = [
 //   {

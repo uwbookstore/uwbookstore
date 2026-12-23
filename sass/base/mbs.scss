@@ -185,3 +185,117 @@ div.logoutLink {
     padding-block-end: 0;
   }
 }
+
+.ebookActivateLink {
+  float: none;
+}
+
+#onlineTextAccordion,
+.activateBookPanel {
+  margin-inline: auto;
+  max-inline-size: 70ch;
+  margin-block-end: rem(20);
+}
+
+a.campusEbookLink.clear.displayb {
+  display: none !important;
+}
+
+span.example-text {
+  font-size: rem(14);
+  margin-inline-start: rem(10) !important;
+}
+
+@supports (appearance: base-select) {
+  .provderText.input-group-text {
+    all: revert;
+    display: block;
+    inline-size: 100%;
+  }
+
+  select.providerSelect {
+    all: revert;
+    appearance: base-select;
+    display: grid;
+    inline-size: 100%;
+    block-size: auto;
+    overflow-y: auto;
+    gap: 20px;
+    padding: 0.65rem 0;
+    padding-block-end: 0;
+    scroll-padding-block: 0.65rem;
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+  }
+
+  select.providerSelect option {
+    all: revert;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 4px;
+    background: hsl(from var(--bs-gray-400) h s l / 0.4);
+    cursor: pointer;
+    width: auto;
+    border: 2px solid transparent;
+
+    &::checkmark {
+      order: 1;
+      inline-size: 1.45rem;
+      aspect-ratio: 1;
+      margin-inline-start: auto;
+      border-radius: 100vw;
+      display: grid;
+      place-items: center;
+      background: hsl(from var(--bs-success) h s 35%);
+      color: #fff;
+      font-weight: 900;
+      flex-shrink: 0;
+      content: '✓';
+    }
+
+    &:checked {
+      border-color: hsl(from var(--bs-success) h s 75%);
+      background: hsl(from var(--bs-success) h s 88%);
+      color: hsl(from var(--bs-success) h s 20%);
+    }
+
+    &[disabled]:checked {
+      border-color: hsl(from var(--bs-warning) h s 75%);
+      background: hsl(from var(--bs-warning) h s 88%);
+      color: hsl(from var(--bs-warning) h s 20%);
+
+      &::checkmark {
+        content: '\2193';
+        background: hsl(from var(--bs-warning) h s 35%);
+      }
+    }
+  }
+
+  @media (width >=1024px) {
+    select.providerSelect {
+      gap: 10px;
+      /* grid-template-columns: repeat(2, 1fr); */
+    }
+
+    select.providerSelect option {
+      border-width: 1px;
+      padding: 5px 8px;
+      font-size: 14px;
+      font-weight: 500;
+
+      &::checkmark {
+        block-size: 20px;
+        inline-size: 20px;
+        font-size: 12px;
+      }
+
+      &[disabled] {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}

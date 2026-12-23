@@ -780,28 +780,22 @@ li.attribute {
   }
 }
 
-// .newBadge,
-// .saleBadge,
-// .restockBadge,
-// .merch__card-restock {
-//   position: absolute;
-//   display: flex;
-//   justify-content: center;
-//   align-items: center;
-//   top: rem(-10);
-//   left: rem(-25);
-//   font-size: rem(12);
-//   border-radius: 100vw;
-//   padding: rem(5) rem(10);
-//   z-index: 20;
+/* HTML: <div class="ribbon">Your text content</div> */
+// .ribbon {
+//   font-size: 28px;
+//   font-weight: bold;
+//   color: #fff;
+// }
+// .ribbon {
+//   --r:  .6em; /* control the cutout of the ribbon */
+//   --s: 1.5em; /* size of the folded part */
 
-//   &::after {
-//     display: none;
-//   }
-
-//   @include breakpoint(small) {
-//     font-size: rem(14);
-//   }
+//   line-height: 1.8;
+//   padding-inline: 1lh calc(var(--r) + .3em);
+//   border-bottom: var(--s) solid #0005;
+//   background: #45ADA8;
+//   clip-path: polygon(1lh 0,100% 0,calc(100% - var(--r)) calc(50% - var(--s)/2),100% calc(100% - var(--s)),1lh calc(100% - var(--s)),1lh calc(100% - var(--r)),.5lh 100%,0 calc(100% - var(--r)),0 calc(100% - var(--s)));
+//   width: fit-content;
 // }
 
 .restockBadge,

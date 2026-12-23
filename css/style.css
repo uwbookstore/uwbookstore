@@ -367,6 +367,10 @@ span.example-text {
   margin-inline-start: 0.625rem !important;
 }
 
+.activateBookPanel > .card-header {
+  display: none;
+}
+
 @supports (appearance: base-select) {
   .provderText.input-group-text {
     all: revert;

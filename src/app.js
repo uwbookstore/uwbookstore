@@ -292,6 +292,21 @@ if (accountUL) {
       item.style.display = 'none';
     }
   });
+
+  if (baseUrl === 'https://www.uwbookstore.com/') {
+    const textEBookLinkWrapper = document.createElement('div');
+    textEBookLinkWrapper.classList.add(
+      'callout',
+      'callout-warning',
+      'fit-content',
+      'center',
+    );
+
+    textEBookLinkWrapper.innerHTML =
+      'Are you a student looking for your eBooks? Head over to <a href="https://text.uwbookstore.com/ebook">text.uwbookstore.com</a> to view or activate your them.';
+
+    accountUL.after(textEBookLinkWrapper);
+  }
 }
 
 // Logout page

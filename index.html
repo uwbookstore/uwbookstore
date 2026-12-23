@@ -1302,130 +1302,210 @@
   </div>
 
   <main id="ContainDiv" class="container">
-    <div class="row">
-      <div id="contentSection" class="col-lg-12 col-md-12 col-sm-12 col-12">
-        <div class="activateBookPanel card bottom20">
-          <div class="card-header"></div>
-          <div class="card-body">
-            <input id="showCardNumber" name="showCardNumber" type="hidden" value="True">
-            <input id="redshelfEnabled" name="redshelfEnabled" type="hidden" value="False">
-            <input id="ceiEnabled" name="ceiEnabled" type="hidden" value="True">
+    <div class="container-full">
+      <h1 class="dancing-script mb-1">Congratulations, University of Wisconsin-Madison Graduates!</h1>
 
-            <!-- Here we load individual pages content -->
-            <p id="ebookActivateMessageMain">When you made your eBook purchase, you received a card or email with the
-              eBook
-              information. Please select the Provider for the digital item purchased.</p>
-            <div Class="input-group maxW-300-nm top10">
-              <span class="provderText input-group-text">Provider</span>
-              <select class="providerSelect form-control form-select" aria-label="Select provider to activate">
-                <option selected disabled>Please Choose</option>
-                <option value="1">VitalSource</option>
-                <option value="3">Campus eBookstore</option>
-              </select>
+      <div class="callout callout-info fit-content center mb-2">
+        Before attending graduation, review the <a
+          href="https://commencement.wisc.edu/commencement-day/carry-in-policy/" target="_blank" class="external-lnk">UW
+          carry-in policy <em class="fa fa-external-link" aria-hidden="true"></em><span class="sr-only">(Opens in new
+            tab)</span></a>
+        and make sure you have an <a href="https://www.uwbookstore.com/Wisconsin-Badgers/gift-items/Clear-Bags">approved
+          clear bag</a>.
+      </div>
+
+      <!-- <div class="callout callout-danger fit-content center mb-2">
+      RENT IN-STORE @ 711 STATE STREET IN PERSON ONLY. ONLINE ORDERS ARE CLOSED.
+    </div> -->
+
+      <div class="row">
+        <div class="col-md-5">
+
+          <h3 class="mb-2">May 2027 Timeline &mdash; Order Early and Save</h3>
+
+          <div class="event">
+            <div class="event__date">Dec 16, 2026</div>
+            <div class="event__content">
+              <div class="event__content--title">Academic attire return</div>
+
+              <p><strong>Dec 2026 Grads</strong> – still have your attire? Please return it as soon as possible.
+                Attire is RFID chipped for identification and return confirmation.
+              </p>
+
+              <p>Academic Attire returns may be done during <a href="https://www.uwbookstore.com/StoreHours/">regular
+                  store
+                  hours</a> at any University Book Store location.</p>
+
+              <p>
+                <strong>Bachelors</strong> – <strong>return</strong> gown, <strong>keep</strong> cap and tassel.<br>
+                <strong>Faculty, Doctors and Masters</strong> – <strong>return</strong> gown and hood,
+                <strong>keep</strong>
+                cap and tassel.<br>
+                <strong>Cap &amp; Gown rental reservations for May 2027 will start on January 31, 2027</strong>
+              </p>
+
             </div>
-            <div id="providerSection" class="top10"></div>
-            <script>
-              $(document).ready(function () {
-                var dropValue = '';
-                if (dropValue === "2" || dropValue === "1") {
-                  $('.providerSelect').val(dropValue);
-                  $.ajax({
-                    url: 'ebookActivate/providerChoose',
-                    data: { "num": dropValue },
-                    dataType: "json",
-                    error: function (xhr) {
-                      $('#errorModal').modal('show');
-                      $('#errorModal').focus();
-                    },
-                    success: function (data, jqXHR) {
-                      $('#providerSection').html(data.retval);
-                      $('#cardNumber').val('');
-                      $('#redshelfCode').val('');
+          </div>
 
-                      bindEnterKeyEvents();
-                    }
-                  });
-                } else {
-                  $('.providerSelect').change(function () {
-                    var selectValue = $(this).val();
+          <div class="event">
+            <div class="event__date">Feb 1 &ndash; Mar 19</div>
+            <div class="event__content">
+              <div class="event__content--title">
+                Academic attire rental – save on early Badger pricing
+              </div>
+              <div class="event__content--info">
+                Rent <a href="https://www.uwbookstore.com/Wisconsin-Badgers/Alumni/Cap-and-Gown-Packages">online</a>
+                (Feb 1 &ndash; Mar 19) for the May 2027 commencement ceremony.
+              </div>
+            </div>
+          </div>
 
-                    $.ajax({
-                      url: 'ebookActivate/providerChoose',
-                      data: { "num": selectValue },
-                      dataType: "json",
-                      error: function (xhr) {
-                        $('#errorModal').modal('show');
-                        $('#errorModal').focus();
-                      },
-                      success: function (data, jqXHR) {
-                        $('#providerSection').html(data.retval);
+          <div class="event">
+            <div class="event__date">Mar 20 &ndash; May 5</div>
+            <div class="event__content">
+              <div class="event__content--title">
+                Academic attire rental continues (regular pricing applies)
+              </div>
+              <div class="event__content--info">
+                Rent <a href="https://www.uwbookstore.com/Wisconsin-Badgers/Alumni/Cap-and-Gown-Packages">online</a>
+                (Mar 20 &ndash; May 5) for the May 2027 commencement ceremony.
+              </div>
+            </div>
+          </div>
 
-                        bindEnterKeyEvents();
-                      }
-                    });
-                  });
-                }
+          <div class="event">
+            <div class="event__date">
+              May 6 &ndash; May 7
+            </div>
+            <div class="event__content">
+              <div class="event__content--title">
+                RENT IN STORE @ 711 STATE STREET IN PERSON ONLY.<br>ONLINE ORDERS ARE CLOSED.
+              </div>
+            </div>
+          </div>
 
+          <div class="event">
+            <div class="event__date">May 7 &ndash; May 8</div>
+            <div class="event__content">
+              <div class="event__content--title">
+                <p class="bold">UW Commencement Weekend</p>
+                <p class="mb-0 bold" style="text-wrap: balance;">
+                  Return attire after use. All returns must be made by 7pm May 11<sup>th</sup>.
+                </p>
+              </div>
+              <div class="event__content--info">
+                <p>Academic Attire returns may be done during <a href="https://www.uwbookstore.com/StoreHours">regular
+                    store
+                    hours</a> at any University Book Store location. All returns must be completed by 7:00pm Tuesday May
+                  11<sup>th</sup>.
+                </p>
 
-              });
-            </script>
+                <p><strong>Bachelors</strong> – <strong>return</strong> gown, <strong>keep</strong> cap and tassel.<br>
+                  <strong>Faculty, Doctors and Masters</strong> – <strong>return</strong> gown and hood,
+                  <strong>keep</strong> cap and tassel.
+                </p>
+
+                <p class="bold">Returns not completed by 7:00 pm May 11<sup>th</sup> will incur a $20 service fee.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-md-7" id="order-here">
+          <div class="box__gray">
+            <div class="flex merch__card">
+
+              <!-- <div class="merch__card-item">
+                <a href="https://www.uwbookstore.com/Wisconsin-Badgers/Alumni/Cap-and-Gown-Packages"
+                  class="merch__card-link">
+                  <img class="merch__card-img" src="https://i.univbkstr.com/img/pages/candg/2071772.png"
+                    alt="Rent Your Cap &amp; Gown">
+                  <span class="merch__card-title">Rent Your Cap &amp; Gown</span>
+                </a>
+              </div>
+
+              <div class="merch__card-item">
+                <a href="https://www.uwbookstore.com/Wisconsin-Badgers/Alumni/Faculty-Cap-and-Gown-Rental"
+                  class="merch__card-link">
+                  <img class="merch__card-img" src="https://i.univbkstr.com/img/pages/candg/2074737.png"
+                    alt="Faculty Cap &amp; Gown Rental">
+                  <span class="merch__card-title">Faculty Cap &amp; Gown Rental</span>
+                </a>
+              </div> -->
+
+              <div class="merch__card-item">
+                <a href="https://www.uwbookstore.com/Wisconsin-Badgers/Alumni/Graduation-Stoles"
+                  class="merch__card-link">
+                  <img class="merch__card-img" src="https://www.uwbookstore.com/storeimages/177-885935-1.png" alt=""
+                    role="presentation">
+                  <span class="merch__card-title">Stoles</span>
+                </a>
+              </div>
+
+              <div class="merch__card-item">
+                <a href="https://www.uwbookstore.com/Diploma-Frames" class="merch__card-link">
+                  <img class="merch__card-img" src="https://i.univbkstr.com/img/pages/candg/frame.png"
+                    alt="Diploma Frames">
+                  <span class="merch__card-title">Diploma Frames</span>
+                </a>
+              </div>
+
+              <div class="merch__card-item">
+                <a href="https://www.uwbookstore.com/Wisconsin-Badgers/Alumni/Clothing" class="merch__card-link">
+                  <img class="merch__card-img" src="https://i.univbkstr.com/img/pages/candg/alumniTee.png"
+                    alt="Alumni Clothing">
+                  <span class="merch__card-title">Alumni Clothing</span>
+                </a>
+              </div>
+
+              <div class="merch__card-item">
+                <a href="https://www.uwbookstore.com/Wisconsin-Badgers/gift-items/Alumni" class="merch__card-link">
+                  <img class="merch__card-img" src="https://i.univbkstr.com/img/pages/candg/alumniGift.png"
+                    alt="Alumni Clothing">
+                  <span class="merch__card-title">Alumni Gift</span>
+                </a>
+              </div>
+
+              <!-- <div class="merch__card-item">
+                  <a href="https://www.uwbookstore.com/Wisconsin-Badgers/Alumni/License-Plate-Frames"
+                    class="merch__card-link">
+                    <img class="merch__card-img" src="https://i.univbkstr.com/img/pages/candg/alumniLicense.png"
+                      alt="Alumni License Plate Frames">
+                    <span class="merch__card-title">Alumni License Plate Frames</span>
+                  </a>
+                </div>
+      
+                <div class="merch__card-item">
+                  <a href="https://www.uwbookstore.com/Wisconsin-Badgers/Alumni/Mugs-and-Water-Bottles"
+                    class="merch__card-link">
+                    <img class="merch__card-img" src="https://i.univbkstr.com/img/pages/candg/alumniBottle.png"
+                      alt="Alumni Mugs &amp; Water Bottles">
+                    <span class="merch__card-title">Alumni Mugs &amp; Water Bottles</span>
+                  </a>
+                </div> -->
+
+              <!-- <div class="merch__card-item">
+                  <a href="https://www.uwbookstore.com/Wisconsin-Badgers/Alumni/Lands-End" class="merch__card-link">
+                    <img class="merch__card-img" src="https://i.univbkstr.com/img/pages/candg/landsEnd.png"
+                      alt="Lands' End Alumni Items">
+                    <span class="merch__card-title">Lands' End Alumni Items</span>
+                  </a>
+                </div>
+      
+                <div class="merch__card-item">
+                  <a href="https://www.uwbookstore.com/Wisconsin-Badgers/Shop-by-School/Alumni" class="merch__card-link">
+                    <img class="merch__card-img" src="https://i.univbkstr.com/img/pages/candg/alumniHat.png"
+                      alt="All Alumni Items">
+                    <span class="merch__card-title">All Alumni Items</span> -->
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <div id="BottomSection" class="mt-5">
-      <div class="container">
-        <div id="onlineTextAccordion" class="Accordion" data-allow-toggle="true">
-          <h3>
-            <button aria-expanded="false" class="Accordion-trigger" aria-controls="onlineText1" id="onlineText1id">
-              <span class="Accordion-title">
-                Q: Why can't I access my eBook?
-              </span>
-              <span class="Accordion-icon"></span>
-            </button>
-          </h3>
-          <div id="onlineText1" role="region" aria-labelledby="onlineText1id" class="Accordion-panel" hidden="hidden">
-            <p>Be sure to allow pop-ups on the eBooks site. Most browsers have a pop-up blocker notification on the
-              right
-              hand
-              portion of the address
-              bar. You will be able to access the book once you've allowed the pop-up window for the ebook
-              site.<br>
-              You may find detailed instructions for enabling pop-ups <a
-                href="https://text.uwbookstore.com/SiteText?id=64669" target="_blank">here</a>.</p>
-            <hr>
-            <p>
-              If you are unable to access or no longer have access to your VitalSource/Redshelf e-book, Follow these
-              steps:<br>
-              (Have your e-book access code available. This will be located on your receipt if purchased in-store, or in
-              your e-mail
-              if purchased through the bookstore's website)
-            </p>
-            <ol>
-              <li>In your web browser, close any University Book Store or Vital Source website tabs that you may already
-                have open.</li>
-              <li>Open a new tab and go to <a href="https://text.uwbookstore.com"
-                  target="_blank">text.uwbookstore.com</a>
-              </li>
-              <li><strong>Bookmark this page!</strong> From this point forward you will be accessing your e-book only
-                through
-                here.</li>
-              <li>Proceed to login using your UW Student Sign.</li>
-              <li>After logging in, select the menu option: Activate and access e-books. (If you have previously had
-                access
-                to the e-book
-                and no longer do, it should now appear on your bookshelf. If it does not appear, then proceed to step 6.
-              </li>
-              <li>Locate and select the option: Activate and access in-store purchases.</li>
-              <li>You should see 2 images. To the lower left open the drop-down menu, select the appropriate e-book
-                format,
-                and then enter your code.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-      <!-- <div style="max-width: 650px; margin-inline: auto;">
+    <!-- <div style="max-width: 650px; margin-inline: auto;">
       <div class="callout callout-danger text-center">
         <strong>Due to the extreme cold our State Street and Hilldale locations will be closed on Friday, January
           23<sup>rd</sup>, 2026.</strong>
@@ -1433,7 +1513,7 @@
     </div> -->
 
 
-      <!-- <div style="display: flex; gap: 10px; justify-content: center; align-items: center;">
+    <!-- <div style="display: flex; gap: 10px; justify-content: center; align-items: center;">
       <button class="btn">Click Me</button>
       <button class="btn btn-primary">Click Me</button>
       <button class="btn btn-outline-primary">Click Me</button>
@@ -1463,7 +1543,7 @@
       </p>
     </div> -->
 
-      <!-- <h1 class="heading__line-center">Shop by Major</h1>
+    <!-- <h1 class="heading__line-center">Shop by Major</h1>
     <p class="text-center">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nihil nostrum perspiciatis magni
       consequatur sit consequuntur soluta est aperiam, odit neque alias ex eligendi ipsam vel a? Voluptate illum ea
       ratione odit quisquam dignissimos dolor fugiat omnis iste aliquid id rem vel incidunt, provident quis repellat
@@ -1481,7 +1561,7 @@
       <div class="tech__grid--item">Item 9</div>
     </div> -->
 
-      <!-- <style>
+    <!-- <style>
       .tech__accordion details summary {
         display: flex;
         cursor: pointer;
@@ -1515,7 +1595,7 @@
         block-size: auto;
       }
     </style> -->
-      <!-- <div class="tech__accordion">
+    <!-- <div class="tech__accordion">
       <details name="tech-faq">
         <summary>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Cumque?</summary>
         <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sapiente ea porro adipisci repudiandae obcaecati

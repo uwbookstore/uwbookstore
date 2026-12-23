@@ -8,6 +8,11 @@ if (ebookActivateLink) {
 
   ebookActivateLink.textContent = `Click here to activate in-store purchase.`;
 
+  const bookmarkNote = document.createElement('div');
+  bookmarkNote.classList.add('callout', 'callout-warning', 'text-center');
+  bookmarkNote.style.textWrap = 'balance';
+  bookmarkNote.innerHTML = `<strong>Bookmark this page!</strong> From this point forward you will be accessing your e-book only through here.`;
+
   col12.classList.add('content-grid', 'mt-2');
   col12.classList.remove('col-12');
   col12.style.gap = '15px';
@@ -21,8 +26,9 @@ if (ebookActivateLink) {
   col12.append(vitalSourceEx);
   ebookActivateLink.style.display = 'none';
   col12.append(campusEbookEx);
-
   col12.append(popupInfo);
+
+  col12.append(bookmarkNote);
 }
 
 const ebookActivateMessageMain = document.querySelector(

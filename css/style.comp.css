@@ -1862,6 +1862,7 @@ fieldset:disabled .btn {
   font-size: 1rem;
   line-height: 1.45;
   margin-block-start: 0.9375rem;
+  text-wrap: balance;
 }
 .callout.center {
   margin-inline: auto;
@@ -4759,20 +4760,19 @@ span.shippingMethod-description-span div.alert {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 0.7rem;
-    padding: 0.55rem 0.7rem;
-    border-radius: 4px;
+    gap: 0.5rem;
+    padding: 0.5625rem 0.6875rem;
+    border-radius: 0.25rem;
     background: hsl(from var(--bs-gray-400) h s l/0.4);
     cursor: pointer;
     width: auto;
-    flex: 0 0 auto;
     border: 2px solid transparent;
   }
   select#shippingMethod-select option::checkmark {
     order: 1;
-    inline-size: 1.45rem;
+    inline-size: 1.5rem;
     margin-inline-start: auto;
-    block-size: 1.45rem;
+    block-size: 1.5rem;
     border-radius: 100vw;
     display: grid;
     place-items: center;
@@ -4802,9 +4802,18 @@ span.shippingMethod-description-span div.alert {
       grid-template-columns: repeat(2, 1fr);
     }
     select#shippingMethod-select option {
+      font-size: 0.8125rem;
+    }
+  }
+  @media (min-width: 85.375em) {
+    select#shippingMethod-select {
+      gap: 0.625rem;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    select#shippingMethod-select option {
       border-width: 1px;
       padding: 5px 8px;
-      font-size: 0.875rem;
+      font-size: 0.78125rem;
       font-weight: 500;
     }
     select#shippingMethod-select option::checkmark {

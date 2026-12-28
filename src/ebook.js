@@ -11,7 +11,7 @@ if (ebookActivateLink) {
   const bookmarkNote = document.createElement('div');
   bookmarkNote.classList.add('callout', 'callout-warning', 'text-center');
   bookmarkNote.style.textWrap = 'balance';
-  bookmarkNote.innerHTML = `<strong>Bookmark this page!</strong> From this point forward you will be accessing your e-book only through here.`;
+  bookmarkNote.innerHTML = `<strong>Bookmark this page for VitalSource e-books only!</strong> From this point forward you will be accessing your e-book only through here.`;
 
   col12.classList.add('content-grid', 'mt-2');
   col12.classList.remove('col-12');

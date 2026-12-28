@@ -373,20 +373,19 @@ span.shippingMethod-description-span {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 0.7rem;
-      padding: 0.55rem 0.7rem;
-      border-radius: 4px;
+      gap: rem(8);
+      padding: rem(9) rem(11);
+      border-radius: rem(4);
       background: hsl(from var(--bs-gray-400) h s l / 0.4);
       cursor: pointer;
       width: auto;
-      flex: 0 0 auto;
       border: 2px solid transparent;
 
       &::checkmark {
         order: 1;
-        inline-size: 1.45rem;
+        inline-size: rem(24);
         margin-inline-start: auto;
-        block-size: 1.45rem;
+        block-size: rem(24);
         border-radius: 100vw;
         display: grid;
         place-items: center;
@@ -420,9 +419,18 @@ span.shippingMethod-description-span {
       grid-template-columns: repeat(2, 1fr);
 
       option {
+        font-size: rem(13);
+      }
+    }
+
+    @include breakpoint(large) {
+      gap: rem(10);
+      grid-template-columns: repeat(3, 1fr);
+
+      option {
         border-width: 1px;
         padding: 5px 8px;
-        font-size: rem(14);
+        font-size: rem(12.5);
         font-weight: 500;
 
         &::checkmark {
